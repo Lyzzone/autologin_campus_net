@@ -1,0 +1,23 @@
+[Unit]
+Description=Auto Campus Network Login Service (project-local)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 替换为运行服务的用户，例如: __USER__
+User=__USER__
+# 工作目录为项目目录，使用绝对路径替换 __BASE_DIR__
+WorkingDirectory=__BASE_DIR__
+# 使用指定的 Python 可执行文件运行脚本
+ExecStart=__PYTHON_BIN__ __BASE_DIR__/auto_campus.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+# 从项目目录加载环境变量（敏感配置放在 .env）
+EnvironmentFile=__BASE_DIR__/.env
+StandardOutput=append:__BASE_DIR__/campus_net.log
+StandardError=append:__BASE_DIR__/campus_net.log
+
+[Install]
+WantedBy=multi-user.target

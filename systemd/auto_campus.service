@@ -1,0 +1,19 @@
+[Unit]
+Description=Auto Campus Network Login Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lyzzone
+WorkingDirectory=/home/lyzzone/project/autologin_campus_net
+ExecStart=/usr/bin/python3 /home/lyzzone/project/autologin_campus_net/auto_campus.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+# 将 stdout/stderr 追加到日志文件（systemd v230+ 支持 append:）
+StandardOutput=append:/home/lyzzone/project/autologin_campus_net/campus_net.log
+StandardError=append:/home/lyzzone/project/autologin_campus_net/campus_net.log
+
+[Install]
+WantedBy=multi-user.target
